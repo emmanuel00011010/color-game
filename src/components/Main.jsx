@@ -27,6 +27,11 @@ export default function Main() {
             return <ColorBoard key={item.id} color={colorpick} border={winner ? "borderColor" : null}/>}
     )
 
+    function shuffleDice() {
+        setColor(generateNewNumber())
+        setWinner(false)
+    }
+
     function rollDice() {
     let exec = 0
 
@@ -53,7 +58,8 @@ export default function Main() {
                 {cube}
             </section>
             <section className="get-color">
-                <button onClick={rollDice}>Roll</button>
+                <button className="shuffle" onClick={shuffleDice}>Shuffle</button>
+                <button className="roll" onClick={rollDice}>Roll</button>
             </section>
         </main>
     )

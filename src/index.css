@@ -1,4 +1,9 @@
 @import "/src/css/root.css";
+@font-face {
+    font-family: 'madiosa';
+    src: url('/src/assets/Madiosa.ttf');
+    font-weight: 400;
+}
 
 *,
 *:before,
@@ -20,7 +25,6 @@ main {
 }
 
 .color-board {
-  padding: 30px;
   width: 100%;
   display: flex;
   justify-content: space-between;
@@ -35,6 +39,14 @@ main {
   border-radius: 5px;
 }
 
+.get-color {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
 .get-color > button {
   display: block;
   margin: 0 auto;
@@ -44,6 +56,15 @@ main {
   font-size: 2rem;
   border: none;
   border-radius: 5px;
+  font-family: "madiosa"
+}
+
+.get-color > button.roll {
+  background-color: var(--emerald-90);
+}
+
+.get-color > button.shuffle {
+  background-color: var(--light-red);
 }
 
 div.borderColor {
