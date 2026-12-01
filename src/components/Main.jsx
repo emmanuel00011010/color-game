@@ -18,12 +18,12 @@ export default function Main() {
 
     const cube = color.map(item => {
         const colorpick = 
-              item.value === 0 ? "#008000" 
-            : item.value === 1 ? "#a83832"
-            : item.value === 2 ? "#FFFF00"
-            : item.value === 3 ? "#ffffff"
-            : item.value === 4 ? "#2313b0" 
-            : "#b01389" 
+              item.value === 0 ? "#C4122E;" 
+            : item.value === 1 ? "#2F6EEE"
+            : item.value === 2 ? "#1D9D55"
+            : item.value === 3 ? "#FFFDFB"
+            : item.value === 4 ? "#F5C619" 
+            : "#FF4C8D" 
             return <ColorBoard  
                         color={colorpick} 
                         border={winner ? "borderColor" : null}
