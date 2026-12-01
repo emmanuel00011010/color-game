@@ -1,0 +1,45 @@
+@import "/src/css/root.css";
+
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px;
+  background-color: var(--eerie-black);
+}
+
+main {
+  margin: 0 auto;
+  padding: 0;
+  max-width: 768px;
+  width: 100%;
+}
+
+.color-board {
+  padding: 30px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.color-board > button {
+  max-width: 200px;
+  width: 200px;
+  aspect-ratio: 1/1;
+  color: #fff;
+}
+
+.get-color > button {
+  display: block;
+  margin: 0 auto;
+  max-width: 200px;
+  width: 200px;
+  padding: 10px 20px;
+  font-size: 2rem;
+}
