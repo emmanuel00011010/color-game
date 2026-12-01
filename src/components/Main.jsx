@@ -1,9 +1,12 @@
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import ColorBoard from "./ColorBoard"
+import Confetti from "react-confetti"
 
 export default function Main() {
 
     const [color, setColor] = useState(() => generateNewNumber())
+    const [winner, setWinner] = useState(false)
+    
 
     function generateNewNumber() {
         return new Array(3)
@@ -15,23 +18,37 @@ export default function Main() {
 
     const cube = color.map(item => {
         const colorpick = 
-              item.value === 0 ? "#32a852" 
+              item.value === 0 ? "#008000" 
             : item.value === 1 ? "#a83832"
-            : item.value === 2 ? "#c3e01d"
+            : item.value === 2 ? "#FFFF00"
             : item.value === 3 ? "#ffffff"
             : item.value === 4 ? "#2313b0" 
             : "#b01389" 
-            return <ColorBoard color={colorpick} />}
+            return <ColorBoard key={item.id} color={colorpick} border={winner ? "borderColor" : null}/>}
     )
 
     function rollDice() {
-        setColor(generateNewNumber() )
-    }
+    let exec = 0
 
-    console.log(color)
+        const interval = setInterval(() => {
+            setColor(generateNewNumber())
+            exec++
+
+            if(exec === 1) {
+                setWinner(prevState => prevState = false)
+            }
+            if(exec === 4) {
+                clearInterval(interval)
+            }
+             if(exec === 4) {
+                setWinner(prevState => !prevState)
+            }
+        }, 1000)
+    }
 
     return (
         <main>
+            {winner && <Confetti />}
             <section className="color-board">
                 {cube}
             </section>
