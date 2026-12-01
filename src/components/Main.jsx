@@ -12,18 +12,18 @@ export default function Main() {
         return new Array(3)
                 .fill(0)
                 .map(item => ({
-                    value: Math.floor(Math.random() * 6)
+                    value: Math.round(Math.random() * 6)
                 })
             )}
 
     const cube = color.map(item => {
         const colorpick = 
-              item.value === 0 ? "#C4122E;" 
-            : item.value === 1 ? "#2F6EEE"
-            : item.value === 2 ? "#1D9D55"
-            : item.value === 3 ? "#FFFDFB"
-            : item.value === 4 ? "#F5C619" 
-            : "#FF4C8D" 
+              item.value === 1 ? "#FF4C8D" 
+            : item.value === 2 ? "#2F6EEE"
+            : item.value === 3 ? "#1D9D55"
+            : item.value === 4 ? "#FFFDFB"
+            : item.value === 5 ? "#F5C619" 
+            : "#C4122E" 
             return <ColorBoard  
                         color={colorpick} 
                         border={winner ? "borderColor" : null}
