@@ -69,4 +69,20 @@ main {
 
 div.borderColor {
   box-shadow: 0 0 7px var(--white-smoke);
+
+}
+
+.rotate {
+    transform-origin: center;
+    animation: roll 2.9s ease-in-out;
+}
+
+@keyframes roll {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateX(720deg) rotateY(0deg);
+    }
 }

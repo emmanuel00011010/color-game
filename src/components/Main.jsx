@@ -6,8 +6,8 @@ export default function Main() {
 
     const [color, setColor] = useState(() => generateNewNumber())
     const [winner, setWinner] = useState(false)
+    const [clicked, setClicked] = useState(false)
     
-
     function generateNewNumber() {
         return new Array(3)
                 .fill(0)
@@ -24,7 +24,11 @@ export default function Main() {
             : item.value === 3 ? "#ffffff"
             : item.value === 4 ? "#2313b0" 
             : "#b01389" 
-            return <ColorBoard key={item.id} color={colorpick} border={winner ? "borderColor" : null}/>}
+            return <ColorBoard  
+                        color={colorpick} 
+                        border={winner ? "borderColor" : null}
+                        rotate={clicked ? "rotate" : null}
+                        />}
     )
 
     function shuffleDice() {
@@ -39,14 +43,16 @@ export default function Main() {
             setColor(generateNewNumber())
             exec++
 
-            if(exec === 1) {
+            if(exec > 0) {
                 setWinner(prevState => prevState = false)
+                setClicked(prevState => prevState = true)
             }
             if(exec === 4) {
                 clearInterval(interval)
             }
              if(exec === 4) {
                 setWinner(prevState => !prevState)
+                setClicked(prevState => !prevState)
             }
         }, 1000)
     }
